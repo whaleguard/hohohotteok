@@ -1,0 +1,359 @@
+{
+ "menu": [
+  {
+   "slug": "honey",
+   "name": "호호 옛날꿀호떡",
+   "short": "옛날꿀",
+   "price": 2000,
+   "kfv": 2500,
+   "img": "m-honey.jpg",
+   "cat": "hotteok",
+   "launch": "1차",
+   "desc": "흑설탕 꿀이 얇게 녹아 흐르는 기본 호떡.",
+   "detail": "쫀득한 반죽 안에 흑설탕과 계피가 녹아 얇은 꿀층을 만듭니다. 가장 익숙한 맛이라 처음 오신 손님도 고민 없이 고릅니다.",
+   "tags": [
+    "기본",
+    "어르신",
+    "첫 방문"
+   ]
+  },
+  {
+   "slug": "seed",
+   "name": "호호 씨앗호떡",
+   "short": "씨앗",
+   "price": 2500,
+   "kfv": 3000,
+   "img": "m-seed.jpg",
+   "cat": "hotteok",
+   "launch": "1차",
+   "sig": "SIGNATURE",
+   "desc": "해바라기씨·호박씨가 들어간 대표 메뉴.",
+   "detail": "구운 호떡 속에 꿀과 씨앗을 함께 채웁니다. 씨앗은 HACCP 공장에서 손질된 재료를 정기 물류로 받아 씁니다.",
+   "tags": [
+    "대표",
+    "고소함",
+    "포장"
+   ]
+  },
+  {
+   "slug": "cheese",
+   "name": "호호 모짜치즈호떡",
+   "short": "치즈",
+   "price": 3500,
+   "kfv": 4000,
+   "img": "m-cheese.jpg",
+   "cat": "hotteok",
+   "launch": "1차",
+   "sig": "BEST",
+   "desc": "한 입 베어 물면 살짝 늘어나는 모짜렐라.",
+   "detail": "단맛을 줄이고 치즈를 넣어 아이들과 학생 손님이 많이 찾습니다. 치즈는 본사 공급 재료만 씁니다.",
+   "tags": [
+    "아이",
+    "학생",
+    "짭짤함"
+   ]
+  },
+  {
+   "slug": "injeolmi",
+   "name": "호호 인절미호떡",
+   "short": "인절미",
+   "price": 3000,
+   "kfv": 3500,
+   "img": "m-injeolmi.jpg",
+   "cat": "hotteok",
+   "launch": "1차",
+   "sig": "K-DESSERT",
+   "desc": "볶은 콩가루를 듬뿍 올린 한국식 디저트.",
+   "detail": "구운 호떡 위에 볶은 콩가루를 뿌려 냅니다. 외국인 관광객에게 한국 간식으로 소개하기 좋은 메뉴입니다.",
+   "tags": [
+    "외국인",
+    "관광지",
+    "콩가루"
+   ]
+  },
+  {
+   "slug": "black-sesame",
+   "name": "호호 흑임자호떡",
+   "short": "흑임자",
+   "price": 3000,
+   "kfv": 3500,
+   "img": "m-sesame.jpg",
+   "cat": "hotteok",
+   "launch": "1차",
+   "desc": "진한 흑임자 속의 고소한 맛.",
+   "detail": "흑임자 소를 얇게 넣어 고소함을 살렸습니다. 달지 않은 맛을 찾는 어른 손님용 메뉴입니다.",
+   "tags": [
+    "고소함",
+    "덜 단맛"
+   ]
+  },
+  {
+   "slug": "red-bean",
+   "name": "호호 통단팥호떡",
+   "short": "통단팥",
+   "price": 3000,
+   "kfv": 3500,
+   "img": "m-redbean.jpg",
+   "cat": "hotteok",
+   "launch": "2차",
+   "desc": "팥알이 살아 있는 통팥 앙금.",
+   "detail": "제조 테스트 후 2차로 출시할 메뉴입니다.",
+   "tags": [
+    "전통",
+    "2차 출시"
+   ]
+  },
+  {
+   "slug": "sweet-potato",
+   "name": "호호 고구마호떡",
+   "short": "고구마",
+   "price": 3500,
+   "kfv": 4000,
+   "img": "m-sweetpotato.jpg",
+   "cat": "hotteok",
+   "launch": "2차",
+   "desc": "부드럽고 달콤한 고구마 소.",
+   "detail": "제조 테스트 후 2차로 출시할 메뉴입니다.",
+   "tags": [
+    "남녀노소",
+    "2차 출시"
+   ]
+  },
+  {
+   "slug": "spicy-bulgogi",
+   "name": "호호 매콤불고기호떡",
+   "short": "불고기",
+   "price": 4000,
+   "kfv": 4500,
+   "img": "m-bulgogi.jpg",
+   "cat": "hotteok",
+   "launch": "2차",
+   "desc": "매콤 짭조름한 식사형 호떡.",
+   "detail": "식사 대용·맥주 안주용으로 개발 중인 메뉴입니다. 제조 테스트 후 2차로 출시합니다.",
+   "tags": [
+    "식사",
+    "안주",
+    "2차 출시"
+   ]
+  },
+  {
+   "slug": "vanilla-ice",
+   "name": "호호 바닐라 아이스",
+   "short": "바닐라 아이스",
+   "price": 5000,
+   "kfv": 5500,
+   "img": "m-ice-vanilla.jpg",
+   "cat": "icecream",
+   "launch": "여름",
+   "desc": "반으로 접은 꿀호떡에 바닐라 소프트아이스크림.",
+   "detail": "갓 구운 꿀호떡을 반으로 접어 컵에 세우고, 사이에 소프트아이스크림을 돌려 넣은 뒤 꿀을 뿌립니다. 뜨겁고 차가운 맛을 함께 먹는 여름 대표 메뉴입니다.",
+   "tags": [
+    "여름",
+    "대표"
+   ]
+  },
+  {
+   "slug": "injeolmi-ice",
+   "name": "호호 인절미 아이스",
+   "short": "인절미 아이스",
+   "price": 5500,
+   "kfv": 6000,
+   "img": "m-ice-injeolmi.jpg",
+   "cat": "icecream",
+   "launch": "여름",
+   "desc": "아이스크림 위에 볶은 콩가루.",
+   "detail": "같은 아이스크림에 콩가루 토핑만 바꿔 재고 부담을 줄였습니다.",
+   "tags": [
+    "여름",
+    "외국인"
+   ]
+  },
+  {
+   "slug": "black-sesame-ice",
+   "name": "호호 흑임자 아이스",
+   "short": "흑임자 아이스",
+   "price": 5500,
+   "kfv": 6000,
+   "img": "m-ice-sesame.jpg",
+   "cat": "icecream",
+   "launch": "여름",
+   "desc": "흑임자 가루를 올린 고소한 아이스 호떡.",
+   "detail": "같은 아이스크림에 흑임자 토핑만 바꿨습니다.",
+   "tags": [
+    "여름",
+    "고소함"
+   ]
+  },
+  {
+   "slug": "hanjan-set",
+   "name": "호호 한잔 세트",
+   "short": "한잔 세트",
+   "price": 7500,
+   "kfv": 8500,
+   "img": "m-beer1.jpg",
+   "cat": "summer",
+   "launch": "여름",
+   "desc": "씨앗호떡 1개 + 맥주 1잔.",
+   "detail": "여름밤 '호맥'을 즐기는 세트입니다. 주류 판매가 가능한 매장에서만 운영합니다.",
+   "tags": [
+    "호맥",
+    "여름밤"
+   ]
+  },
+  {
+   "slug": "byeolmi-set",
+   "name": "호호 별미 세트",
+   "short": "별미 세트",
+   "price": 11000,
+   "kfv": 12000,
+   "img": "m-beer2.jpg",
+   "cat": "summer",
+   "launch": "여름",
+   "desc": "치즈호떡 + 불고기호떡 + 맥주 1잔.",
+   "detail": "불고기호떡 출시 후 판매합니다. 주류 판매가 가능한 매장에서만 운영합니다.",
+   "tags": [
+    "호맥",
+    "2인"
+   ]
+  },
+  {
+   "slug": "samchongsa",
+   "name": "호호 삼총사",
+   "short": "삼총사",
+   "price": 7500,
+   "kfv": 9000,
+   "img": "m-set3.jpg",
+   "cat": "set",
+   "launch": "1차",
+   "sig": "대표 세트",
+   "desc": "꿀 + 씨앗 + 치즈, 전용 3개입 박스.",
+   "detail": "가장 많이 찾는 세 가지 맛을 한 번에. 전용 박스로 포장·선물용으로도 좋습니다.",
+   "tags": [
+    "포장",
+    "선물"
+   ]
+  },
+  {
+   "slug": "family-set",
+   "name": "호호 가족세트",
+   "short": "가족세트",
+   "price": 9500,
+   "kfv": 11500,
+   "img": "m-set4.jpg",
+   "cat": "set",
+   "launch": "1차",
+   "desc": "꿀 2 + 씨앗 + 치즈, 넷이 나누는 4개.",
+   "detail": "가족 손님이 많은 관광지에서 객단가를 높이는 세트입니다.",
+   "tags": [
+    "가족",
+    "관광지"
+   ]
+  }
+ ],
+ "regions": [
+  {
+   "slug": "busan",
+   "name": "부산",
+   "title": "부산 호떡 창업",
+   "theme": "해변 관광 상권 · 전통시장 · 1호점 해운대"
+  },
+  {
+   "slug": "yongin",
+   "name": "용인",
+   "title": "용인 호떡 창업",
+   "theme": "한국민속촌 · 가족 관광 · 테마파크"
+  },
+  {
+   "slug": "seoul",
+   "name": "서울",
+   "title": "서울 호떡 창업",
+   "theme": "도심 · 외국인 관광 · 소형 매장"
+  },
+  {
+   "slug": "incheon",
+   "name": "인천",
+   "title": "인천 호떡 창업",
+   "theme": "관광 상권 · 복합쇼핑몰"
+  },
+  {
+   "slug": "jeonju",
+   "name": "전주",
+   "title": "전주 호떡 창업",
+   "theme": "한옥마을 · 전통 먹거리"
+  },
+  {
+   "slug": "jeju",
+   "name": "제주",
+   "title": "제주 호떡 창업",
+   "theme": "관광객 · 포장 · 계절 수요"
+  }
+ ],
+ "guides": [
+  {
+   "slug": "automated-store",
+   "grp": "type",
+   "title": "자동화 간식 매장 창업",
+   "kw": "자동화 간식 창업"
+  },
+  {
+   "slug": "show-kitchen",
+   "grp": "type",
+   "title": "쇼키친 매장 창업",
+   "kw": "쇼키친 창업"
+  },
+  {
+   "slug": "tourist-store",
+   "grp": "type",
+   "title": "관광지 디저트 창업",
+   "kw": "관광지 디저트 창업"
+  },
+  {
+   "slug": "theme-park",
+   "grp": "type",
+   "title": "테마파크 먹거리 입점",
+   "kw": "테마파크 먹거리 입점"
+  },
+  {
+   "slug": "shopping-mall",
+   "grp": "type",
+   "title": "쇼핑몰 디저트 창업",
+   "kw": "쇼핑몰 디저트 창업"
+  },
+  {
+   "slug": "shop-in-shop",
+   "grp": "type",
+   "title": "자동화 숍인숍 창업",
+   "kw": "호떡 숍인숍"
+  },
+  {
+   "slug": "signature",
+   "grp": "type",
+   "title": "소형 호떡 전문점 (TYPE 1)",
+   "kw": "소형 호떡 전문점"
+  },
+  {
+   "slug": "heritage",
+   "grp": "type",
+   "title": "전통 관광지 간식 매장 (TYPE 2)",
+   "kw": "전통 관광지 간식 매장"
+  },
+  {
+   "slug": "factory",
+   "grp": "type",
+   "title": "자동화 디저트 팩토리 (TYPE 3)",
+   "kw": "자동화 디저트 팩토리"
+  },
+  {
+   "slug": "seasonal-menu",
+   "grp": "operation",
+   "title": "사계절 디저트 매장 운영",
+   "kw": "사계절 디저트 매장"
+  }
+ ],
+ "conditions": {
+  "deposit": 5000000,
+  "labor_deduction": 2500000,
+  "owner_rate": 0.7,
+  "hq_rate": 0.3
+ }
+}

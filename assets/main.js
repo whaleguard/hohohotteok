@@ -21,6 +21,9 @@
       $('[data-o=s]',card).textContent=man(S);$('[data-o=r]',card).textContent=man(R);
       var neg=base<0;$('[data-o=base]',card).textContent=neg?'적자 구간':man(base);
       $('[data-o=hq]',card).textContent=neg?'-':man(base*0.3);$('[data-o=own]',card).textContent=neg?'-':man(base*0.7);
+      var hp=$('[data-o=hqp]',card),op=$('[data-o=ownp]',card),mg=$('[data-o=msg]',card);
+      if(hp){var pq=neg||!S?0:Math.round(base*0.3/S*100),po=neg||!S?0:Math.round(base*0.7/S*100);hp.textContent='매출의 '+pq+'%';op.textContent='매출의 '+po+'%';
+        mg.innerHTML=neg?'월세와 인건비를 못 넘긴 달은 <b>본사 몫이 0원</b>입니다.':'기계 사용료·재료·포장재까지 다 합쳐도 본사 몫은 <b>매출의 '+pq+'%</b>. 일반 외식업은 재료비만 매출의 30% 안팎이 나갑니다.'}
       var ex=$('[data-o=extra]',card);
       if(ex){var D=d&&+d.value,P=p&&+p.value;if(D>0){var day=S*10000/D;var t='일평균 매출 '+Math.round(day).toLocaleString('ko-KR')+'원';if(P>0)t+=' · 하루 약 '+Math.round(day/P).toLocaleString('ko-KR')+'건';ex.textContent=t}else ex.textContent='영업일·객단가를 넣으면 일평균 매출이 계산됩니다'}
       try{sessionStorage.setItem('hoho_calc',JSON.stringify({sales:S,rent:R}))}catch(_){}

@@ -410,6 +410,9 @@ body.sub{padding-top:78px}
 
 
 .why{background:var(--cream-2)}
+.calc-card .pct{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--honey-d);margin-top:3px}
+.calc-card .row.big .pct{color:#2a1a12;opacity:.75}
+.calc-card .pct-note{margin-top:14px;font-size:15px;line-height:1.6;color:var(--ink);font-weight:600}.calc-card .pct-note b{color:var(--honey-d)}
 .why-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
 .why-head p{color:var(--mute);font-size:17px}
 .why-list{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;border-top:2px solid var(--ink)}

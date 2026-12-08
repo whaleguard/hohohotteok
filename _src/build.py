@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 import os, re, json, shutil, html, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from merit import merit_section, MERIT_CSS
+from merit import merit_section as _ms, MERIT_CSS
+V2 = os.environ.get('V2')=='1'
+def merit_section(d): return _ms(d) if V2 else ''
 from content import MENU, CATS, REGIONS, GUIDES, FAQ, ADVANTAGES, STRENGTHS
 
 SRC = os.path.dirname(os.path.abspath(__file__))
@@ -83,6 +85,9 @@ body.sub{padding-top:78px}
 
 
 .why{background:var(--cream-2)}
+.calc-card .pct{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--honey-d);margin-top:3px}
+.calc-card .row.big .pct{color:#2a1a12;opacity:.75}
+.calc-card .pct-note{margin-top:14px;font-size:15px;line-height:1.6;color:var(--ink);font-weight:600}.calc-card .pct-note b{color:var(--honey-d)}
 .why-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
 .why-head p{color:var(--mute);font-size:17px}
 .why-list{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;border-top:2px solid var(--ink)}
@@ -256,8 +261,9 @@ def calc_card(full=False):
       {extra}
       <div class="result">
         <div class="row"><span>배분 기준액</span><b data-o="base">-</b></div>
-        <div class="row hq"><span>본사 배분 30% (기계·재료 포함)</span><b data-o="hq">-</b></div>
-        <div class="row big"><span>사장님 배분 70%</span><b data-o="own">-</b></div>
+        <div class="row hq"><span>본사 배분 30% (기계·재료 포함)<em class="pct" data-o="hqp"></em></span><b data-o="hq">-</b></div>
+        <div class="row big"><span>사장님 배분 70%<em class="pct" data-o="ownp"></em></span><b data-o="own">-</b></div>
+        <p class="pct-note" data-o="msg"></p>
       </div>
     </div>'''
 
@@ -279,7 +285,7 @@ def build():
     hb = re.sub(r'<footer>.*?</footer>', '', hb, flags=re.S)
     hb = re.sub(r'<a href="#contact" class="btn btn-honey float-cta">.*?</a>', '', hb, flags=re.S)
     slides=[('v','video/hero.mp4','img/hero.jpg'),('i','img/kitchen.jpg',''),('v','video/customers.mp4','img/brand.jpg'),('i','img/store-c.jpg',''),('v','video/machine.mp4','img/machine-conveyor.jpg'),('i','img/m-ice-vanilla.jpg',''),('i','img/store-a.jpg','')]
-    sl=''.join((f'<div class="sl{" on" if i==0 else ""}"><video muted playsinline preload="{"auto" if i==0 else "none"}" poster="{p}" data-hs="{u}"></video></div>' if t=='v' else f'<div class="sl"><img src="{u}" alt="" loading="lazy"></div>') for i,(t,u,p) in enumerate(slides))
+    sl=''.join((f'<div class="sl{" on" if i==0 else ""}"><video {"autoplay " if i==0 else ""}muted playsinline preload="{"auto" if i==0 else "none"}" poster="{p}" data-hs="{u}"></video></div>' if t=='v' else f'<div class="sl"><img src="{u}" alt="" loading="lazy"></div>') for i,(t,u,p) in enumerate(slides))
     hb = hb.replace('<div class="hero-bg"><img src="img/hero.jpg" alt="철판 위에서 노릇하게 구워지는 호떡"></div>','<div class="hero-bg" id="hs">'+sl+'</div><div class="hero-dots" id="hd2"></div>')
     hb = hb.replace('<video id="mv" muted loop playsinline preload="none" poster="img/machine.jpg"></video>','<video muted loop playsinline preload="none" poster="img/machine.jpg" data-src="video/machine.mp4" style="display:none"></video>')
     hb = hb.replace('href="#cost" class="btn btn-honey">창업 안내 →','href="startup/" class="btn btn-honey">창업 안내 →')
@@ -370,7 +376,7 @@ def build():
     # ---------- STARTUP ----------
     ssub=[('창업안내','startup/'),('창업조건','startup/conditions/'),('창업비용','startup/cost/'),('배분 계산기','startup/calculator/'),('매장 타입','startup/store-types/'),('창업 절차','startup/process/'),('FAQ','startup/faq/')]
     cost_sec = re.search(r'<section class="dark cost" id="cost">.*?</section>', hb, flags=re.S).group(0)
-    body = page_hero(1,[('창업안내','')],'기계 값 0원, 가맹비 0원.<br>못 벌면 본사도 0원.','기계와 재료는 본사가 대고, 월세·인건비를 뺀 금액에서만 7:3으로 나눕니다. 사장님은 자리와 운영만 준비하면 됩니다.','store-a2.jpg')+subnav(1,ssub,'startup/')+merit_section(1)+why_section(1)+cost_sec
+    body = page_hero(1,[('창업안내','')],*(('기계 값 0원, 가맹비 0원.<br>못 벌면 본사도 0원.','기계와 재료는 본사가 대고, 월세·인건비를 뺀 금액에서만 7:3으로 나눕니다. 사장님은 자리와 운영만 준비하면 됩니다.') if V2 else ('호떡 창업,<br><em>본사와 함께</em> 시작하세요','장소와 운영은 사장님이, 기계와 재료는 본사가. 월세·인건비를 뺀 뒤 7:3으로 나눕니다.')),'store-a2.jpg')+subnav(1,ssub,'startup/')+merit_section(1)+why_section(1)+cost_sec
     body += '<section><div class="wrap"><div class="rv"><span class="eyebrow">Advantages</span><h2 class="title">호호호떡으로 시작하면</h2></div><div class="adv">'+''.join(f'<div class="rv"><b>{e(a)}</b><span>{e(b)}</span></div>' for a,b in ADVANTAGES)+'</div><p class="note">매출과 이익은 자리와 운영에 따라 다르며, 본사는 특정 매출이나 수익을 약속하지 않습니다.</p></div></section>'
     body += f'<section style="padding-top:0"><div class="wrap calc-grid"><div class="rv"><span class="eyebrow">Revenue Split</span><h2 class="title">배분 계산기</h2><p class="lead">월 매출과 월세를 넣으면 배분액이 바로 계산됩니다.</p><p class="note">※ 순이익이 아닌 배분 계산 예시입니다.</p><a class="btn btn-honey" href="calculator/" style="margin-top:20px">상세 계산기 →</a></div>{calc_card()}</div></section>'+cta(1)
     write('startup/','호떡 창업 안내 · 호호호떡','호호호떡 창업 안내: 기계·재료 본사 공급, 월세·인건비 공제 후 7:3 배분, 장비 보증금 500만원. 창업 조건·비용·절차.',body,1,'startup/')
