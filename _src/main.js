@@ -45,3 +45,17 @@
     });
   }
 })();
+// 히어로 슬라이드: 영상은 끝까지 재생, 사진은 5초
+(function(){
+  var hs=document.getElementById('hs');if(!hs)return;
+  var sl=[].slice.call(hs.querySelectorAll('.sl')),dots=document.getElementById('hd2'),i=0,tm;
+  var ok=sl.map(function(){return true});
+  sl.forEach(function(s,k){var v=s.querySelector('video');if(v){v.src=v.dataset.hs;v.addEventListener('error',function(){ok[k]=false;if(k===i)next()});v.addEventListener('ended',function(){if(k===i)next()})}
+    var b=document.createElement('button');b.setAttribute('aria-label',(k+1)+'번째 장면');b.onclick=function(){go(k)};dots.appendChild(b)});
+  var bs=[].slice.call(dots.children);
+  function go(k){clearTimeout(tm);sl[i].classList.remove('on');var pv=sl[i].querySelector('video');if(pv)pv.pause();i=k;sl[i].classList.add('on');bs.forEach(function(b,j){b.classList.toggle('on',j===i)});
+    var v=sl[i].querySelector('video');if(v){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){tm=setTimeout(next,5000)});tm=setTimeout(next,12000)}else tm=setTimeout(next,5000)}
+  function next(){var k=i;do{k=(k+1)%sl.length}while(!ok[k]&&k!==i);go(k)}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){bs[0].classList.add('on');return}
+  go(0);
+})();

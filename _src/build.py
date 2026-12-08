@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import os, re, json, shutil, html, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from content import MENU, CATS, REGIONS, GUIDES, FAQ, ADVANTAGES
+from content import MENU, CATS, REGIONS, GUIDES, FAQ, ADVANTAGES, STRENGTHS
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/hohohotteok'
@@ -79,6 +79,75 @@ body.sub{padding-top:78px}
 .reg-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .reg-list a{padding:10px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:14.5px}
 .reg-list a:hover{background:var(--honey);border-color:var(--honey)}
+
+
+.why{background:var(--cream-2)}
+.why-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
+.why-head p{color:var(--mute);font-size:17px}
+.why-list{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;border-top:2px solid var(--ink)}
+.why-list div{display:grid;grid-template-columns:44px 1fr;gap:6px 14px;padding:26px 0;border-bottom:1px solid var(--line)}
+.why-list i{font-style:normal;font-weight:800;font-size:15px;color:var(--honey-d);padding-top:4px}
+.why-list b{font-size:clamp(19px,2vw,23px);letter-spacing:-.025em;line-height:1.3}
+.why-list p{grid-column:2;color:#5a4a3f;font-size:15.5px}
+.why-proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:46px;border-top:1px solid var(--line)}
+.why-proof div{padding:22px 18px 0 0}
+.why-proof b{display:block;font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.03em}
+.why-proof span{font-size:14px;color:var(--mute)}
+@media (max-width:860px){.why-head,.why-list{grid-template-columns:1fr}.why-proof{grid-template-columns:1fr 1fr}}
+
+/* ===== de-AI: editorial tone ===== */
+:root{--r:6px}
+.eyebrow{display:none!important}
+h2.title em,.hero h1 em,.page-hero h1 em,.dark h2.title em,.summer h2.title em{color:inherit!important}
+h2.title{font-weight:800;letter-spacing:-.03em}
+.marquee{display:none}
+.btn{border-radius:4px;font-weight:700;box-shadow:none!important}
+.btn-honey{box-shadow:none}
+.mf,.mc,.ice,.type,.lcard,.bigset,.store,.calc-card,.side-card,.flow,.set,.sm-card,form,.bi-img,.show-img,.auto-main,.auto-drop,.brand-img,.jumak-img,.sup-img,.sup-img2,.c-photo,.ph,.pd .ph,.tbl,.formula,.show-list div,.sup-list div,.fixed,.row.big,.adv div,.cta-band .btn{border-radius:4px!important}
+.sticker{display:none}
+.tag,.soon,.best,.store .t,.sig,.chips span,.price-key span,.type .sz,.lcard .tag,.store .spec span,.who h3 i,.badge-live,.bi-tabs button{border-radius:2px!important}
+.sig{color:var(--mute);letter-spacing:.06em}
+/* 창업조건: 박스 대신 표처럼 */
+.terms{gap:0!important;border-top:2px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.25)}
+.term{background:none!important;border:0!important;border-right:1px solid rgba(255,255,255,.18)!important;border-radius:0!important;padding:26px 22px 24px!important}
+.term:last-child{border-right:0!important}
+.term.hl{background:none!important;color:#fff!important}
+.term.hl b{color:var(--honey)}
+.term small{color:rgba(255,255,255,.55)!important;font-weight:600;letter-spacing:0}
+.term.hl small,.term.hl span{color:rgba(255,255,255,.68)!important}
+.who{gap:48px!important;margin-top:40px!important}
+.who>div{background:none!important;border:0!important;border-top:1px solid rgba(255,255,255,.3)!important;border-radius:0!important;padding:22px 0 0!important}
+.who h3 i{display:none}
+.who li{padding-left:0!important;border-bottom:1px solid rgba(255,255,255,.1);padding:10px 0!important}
+.who li::before{display:none}
+/* 자동화 흐름: 카드 대신 2단 표 */
+.flow{background:none!important;border:0!important;border-top:2px solid currentColor!important;border-radius:0!important;padding:22px 0 0!important}
+.flow.machine{color:#fff!important}
+.flow.machine li::before,.flow li::before{background:none!important;color:var(--honey)!important;width:auto;height:auto;font-size:15px}
+.flow h3{letter-spacing:0;opacity:1;color:var(--honey)}
+/* 쇼키친/지원 리스트 */
+.show-list div,.sup-list div{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;padding:14px 0!important}
+.show-list b{background:none!important;color:var(--brown)!important;width:auto;height:auto}
+.values div{grid-template-columns:90px 1fr}
+.adv{gap:0!important;border-top:2px solid var(--ink)}
+.adv div{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;padding:18px 18px 18px 0!important}
+.steps .step{border-top-width:2px}
+.mc,.mf,.lcard,.type{background:none!important;border:0!important}
+.mc .tx,.mf .tx,.lcard .tx,.type .tx{padding-left:0!important;padding-right:0!important}
+.cta-band{background:var(--brown-d);color:#fff}
+.cta-band p{color:rgba(255,255,255,.7)}
+.cta-band .btn{background:var(--honey);color:var(--brown-d)}
+.page-hero h1{font-weight:800}
+/* 히어로 슬라이드 */
+.hero-bg .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.hero-bg .sl.on{opacity:1}
+.hero-bg .sl img,.hero-bg .sl video{width:100%;height:100%;object-fit:cover;object-position:65% center}
+.hero-bg .sl.on img{animation:kb 9s ease-out both}
+.hero-dots{position:absolute;right:max(20px,4vw);bottom:clamp(56px,7vw,96px);z-index:3;display:flex;gap:8px}
+.hero-dots button{width:28px;height:3px;border:0;background:rgba(255,255,255,.35);cursor:pointer;padding:0}
+.hero-dots button.on{background:var(--honey)}
+@media (max-width:560px){.terms{grid-template-columns:1fr 1fr!important}.term{border-bottom:1px solid rgba(255,255,255,.18)!important}.who{gap:24px!important}.hero-dots{bottom:20px}}
+
 @media (max-width:860px){.two,.pd{grid-template-columns:1fr}.side-card{position:static}.cards3{grid-template-columns:1fr 1fr}.adv{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.cards3,.adv{grid-template-columns:1fr}.tbl{font-size:14px}.tbl th,.tbl td{padding:11px 10px}}
 '''
@@ -150,6 +219,13 @@ def jsonld(obj): return '<script type="application/ld+json">'+json.dumps(obj, en
 def crumb_ld(items):
     return jsonld({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":BASE_URL+'/'+u} for i,(n,u) in enumerate(items)]})
 
+
+def why_section(depth, head=True):
+    items=''.join(f'<div class="rv"><i>{i+1:02d}</i><b>{e(a)}</b><p>{e(b)}</p></div>' for i,(a,b) in enumerate(STRENGTHS))
+    return f'''<section class="why" id="why"><div class="wrap"><div class="why-head rv"><h2 class="title">호호호떡으로 창업해야 하는<br>열 가지 이유</h2><p>호떡 기계를 만드는 회사가, 기계와 재료를 대고 매출이 날 때만 나눕니다. 사장님이 짊어질 위험을 본사가 먼저 나눠 지는 구조입니다.</p></div><div class="why-list">{items}</div>
+<div class="why-proof rv"><div><b>0원</b><span>가맹비 · 교육비 · 로열티</span></div><div><b>0원</b><span>성형기 · 그리들 구매비</span></div><div><b>3~5평</b><span>전면 3m면 시작</span></div><div><b>7 : 3</b><span>월세·인건비 뺀 뒤 배분</span></div></div>
+<p class="note">매출과 이익은 자리와 운영에 따라 다르며, 본사는 특정 매출이나 수익을 약속하지 않습니다. 장비 보증금 500만원은 별도(반납 시 반환)입니다.</p></div></section>'''
+
 PAGES = []
 def write(path, title, desc, body, depth, active='', noindex=False, extra='', home=False):
     full = os.path.join(OUT, path, 'index.html') if path else os.path.join(OUT, 'index.html')
@@ -201,7 +277,9 @@ def build():
     hb = re.sub(r'<header id="hd">.*?</header>', '', hb, flags=re.S)
     hb = re.sub(r'<footer>.*?</footer>', '', hb, flags=re.S)
     hb = re.sub(r'<a href="#contact" class="btn btn-honey float-cta">.*?</a>', '', hb, flags=re.S)
-    hb = hb.replace('<div class="hero-bg"><img src="img/hero.jpg" alt="철판 위에서 노릇하게 구워지는 호떡"></div>','<div class="hero-bg"><img src="img/hero.jpg" alt="철판 위에서 노릇하게 구워지는 호떡"><video class="video-hero" muted loop playsinline autoplay preload="auto" poster="img/hero.jpg" data-src="video/hero.mp4"></video></div>')
+    slides=[('v','video/hero.mp4','img/hero.jpg'),('i','img/kitchen.jpg',''),('v','video/customers.mp4','img/brand.jpg'),('i','img/store-c.jpg',''),('v','video/machine.mp4','img/machine-conveyor.jpg'),('i','img/m-ice-vanilla.jpg',''),('i','img/store-a.jpg','')]
+    sl=''.join((f'<div class="sl{" on" if i==0 else ""}"><video muted playsinline preload="{"auto" if i==0 else "none"}" poster="{p}" data-hs="{u}"></video></div>' if t=='v' else f'<div class="sl"><img src="{u}" alt="" loading="lazy"></div>') for i,(t,u,p) in enumerate(slides))
+    hb = hb.replace('<div class="hero-bg"><img src="img/hero.jpg" alt="철판 위에서 노릇하게 구워지는 호떡"></div>','<div class="hero-bg" id="hs">'+sl+'</div><div class="hero-dots" id="hd2"></div>')
     hb = hb.replace('<video id="mv" muted loop playsinline preload="none" poster="img/machine.jpg"></video>','<video muted loop playsinline preload="none" poster="img/machine.jpg" data-src="video/machine.mp4" style="display:none"></video>')
     hb = hb.replace('href="#cost" class="btn btn-honey">창업 안내 →','href="startup/" class="btn btn-honey">창업 안내 →')
     hb = hb.replace('href="#auto" class="btn btn-line">','href="automation/" class="btn btn-line">')
@@ -214,6 +292,7 @@ def build():
     regs = ''.join(f'<a href="guide/region/{x["slug"]}/">{x["name"]} 호떡 창업</a>' for x in REGIONS)
     guides = ''.join(f'<a href="guide/{g["grp"]}/{g["slug"]}/">{e(g["kw"])}</a>' for g in GUIDES[:6])
     hb = hb.replace('<section id="process" style="padding-top:0">', f'<section style="padding-top:0"><div class="wrap"><div class="rv"><span class="eyebrow">Guide</span><h2 class="title" style="font-size:clamp(26px,3vw,38px)">지역·매장 형태별 창업 가이드</h2></div><div class="reg-list rv">{regs}{guides}</div></div></section>\n<section id="process" style="padding-top:0">')
+    hb = hb.replace('<section class="dark auto" id="auto">', why_section(0)+'\n<section class="dark auto" id="auto">',1)
     org = jsonld({"@context":"https://schema.org","@type":"Organization","name":"호호호떡 HOHO HOTTEOK","url":BASE_URL+'/',"logo":BASE_URL+'/img/logo-mark.png',"parentOrganization":{"@type":"Organization","name":"주식회사 고래등"}})
     write('', '호호호떡 HOHO HOTTEOK · 자동화 호떡 창업', '호호 불어야 제맛. 자동 반죽 성형기로 만드는 호떡 전문점 호호호떡. 부산 해운대·용인 한국민속촌 1호점 오픈 예정, 창업 파트너 모집.', hb+org, 0, home=True)
 
@@ -290,7 +369,7 @@ def build():
     # ---------- STARTUP ----------
     ssub=[('창업안내','startup/'),('창업조건','startup/conditions/'),('창업비용','startup/cost/'),('배분 계산기','startup/calculator/'),('매장 타입','startup/store-types/'),('창업 절차','startup/process/'),('FAQ','startup/faq/')]
     cost_sec = re.search(r'<section class="dark cost" id="cost">.*?</section>', hb, flags=re.S).group(0)
-    body = page_hero(1,[('창업안내','')],'호떡 창업,<br><em>본사와 함께</em> 시작하세요','장소와 운영은 사장님이, 기계와 재료는 본사가. 월세·인건비를 뺀 뒤 7:3으로 나눕니다.','store-a2.jpg')+subnav(1,ssub,'startup/')+cost_sec
+    body = page_hero(1,[('창업안내','')],'호떡 창업,<br><em>본사와 함께</em> 시작하세요','장소와 운영은 사장님이, 기계와 재료는 본사가. 월세·인건비를 뺀 뒤 7:3으로 나눕니다.','store-a2.jpg')+subnav(1,ssub,'startup/')+why_section(1)+cost_sec
     body += '<section><div class="wrap"><div class="rv"><span class="eyebrow">Advantages</span><h2 class="title">호호호떡으로 시작하면</h2></div><div class="adv">'+''.join(f'<div class="rv"><b>{e(a)}</b><span>{e(b)}</span></div>' for a,b in ADVANTAGES)+'</div><p class="note">매출과 이익은 자리와 운영에 따라 다르며, 본사는 특정 매출이나 수익을 약속하지 않습니다.</p></div></section>'
     body += f'<section style="padding-top:0"><div class="wrap calc-grid"><div class="rv"><span class="eyebrow">Revenue Split</span><h2 class="title">배분 계산기</h2><p class="lead">월 매출과 월세를 넣으면 배분액이 바로 계산됩니다.</p><p class="note">※ 순이익이 아닌 배분 계산 예시입니다.</p><a class="btn btn-honey" href="calculator/" style="margin-top:20px">상세 계산기 →</a></div>{calc_card()}</div></section>'+cta(1)
     write('startup/','호떡 창업 안내 · 호호호떡','호호호떡 창업 안내: 기계·재료 본사 공급, 월세·인건비 공제 후 7:3 배분, 장비 보증금 500만원. 창업 조건·비용·절차.',body,1,'startup/')
