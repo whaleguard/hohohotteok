@@ -10,7 +10,7 @@ from content import MENU, CATS, REGIONS, GUIDES, FAQ, ADVANTAGES, STRENGTHS
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/hohohotteok'
-BASE_URL = 'https://whaleguard.github.io/hohohotteok'
+BASE_URL = 'https://hohofood.kr'
 e = html.escape
 
 def won(n): return f'{n:,}원'
@@ -462,7 +462,7 @@ def build():
     open(os.path.join(OUT,'404.html'),'w',encoding='utf-8').write(head('페이지를 찾을 수 없습니다 · 호호호떡','',  '404.html', 0, True).replace('href="assets/','href="/hohohotteok/assets/').replace('href="img/','href="/hohohotteok/img/')+'<body class="sub">'+header(0).replace('href="','href="/hohohotteok/').replace('src="img','src="/hohohotteok/img').replace('/hohohotteok/#','#')+'<section><div class="wrap" style="text-align:center;padding:80px 0"><h1 class="title">페이지를 찾을 수 없습니다</h1><p class="lead" style="margin:0 auto 30px">주소가 바뀌었거나 없는 페이지입니다.</p><a class="btn btn-honey" href="/hohohotteok/">홈으로</a></div></section><script src="/hohohotteok/assets/main.js"></script></body></html>')
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{BASE_URL}/{p}</loc></url>\n' for p in PAGES) + '</urlset>\n'
     open(os.path.join(OUT,'sitemap.xml'),'w',encoding='utf-8').write(sm)
-    open(os.path.join(OUT,'robots.txt'),'w',encoding='utf-8').write(f'User-agent: *\nAllow: /\nDisallow: /hohohotteok/admin/\nSitemap: {BASE_URL}/sitemap.xml\n')
+    open(os.path.join(OUT,'robots.txt'),'w',encoding='utf-8').write(f'User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /partner/\nDisallow: /v2/\nDisallow: /v3/\nSitemap: {BASE_URL}/sitemap.xml\n')
     print('pages:',len(PAGES))
 
 if __name__=='__main__': build()

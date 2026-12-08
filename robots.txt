@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /hohohotteok/admin/
-Sitemap: https://whaleguard.github.io/hohohotteok/sitemap.xml
+Disallow: /admin/
+Disallow: /partner/
+Disallow: /v2/
+Disallow: /v3/
+Sitemap: https://hohofood.kr/sitemap.xml
