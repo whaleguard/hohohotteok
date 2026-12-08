@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /hohohotteok/admin/
+Sitemap: https://whaleguard.github.io/hohohotteok/sitemap.xml
