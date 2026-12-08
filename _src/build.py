@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import os, re, json, shutil, html, sys
 sys.path.insert(0, os.path.dirname(__file__))
+from merit import merit_section, MERIT_CSS
 from content import MENU, CATS, REGIONS, GUIDES, FAQ, ADVANTAGES, STRENGTHS
 
 SRC = os.path.dirname(os.path.abspath(__file__))
@@ -266,7 +267,7 @@ def build():
         p=os.path.join(OUT,d)
         if os.path.exists(p): shutil.rmtree(p)
     os.makedirs(os.path.join(OUT,'assets'), exist_ok=True)
-    open(os.path.join(OUT,'assets','site.css'),'w',encoding='utf-8').write(BASE_CSS+EXTRA_CSS)
+    open(os.path.join(OUT,'assets','site.css'),'w',encoding='utf-8').write(BASE_CSS+EXTRA_CSS+MERIT_CSS)
     shutil.copy(os.path.join(SRC,'main.js'), os.path.join(OUT,'assets','main.js'))
     shutil.copy(os.path.join(SRC,'admin.js'), os.path.join(OUT,'assets','admin.js'))
     os.makedirs(os.path.join(OUT,'data'), exist_ok=True)
@@ -292,7 +293,7 @@ def build():
     regs = ''.join(f'<a href="guide/region/{x["slug"]}/">{x["name"]} 호떡 창업</a>' for x in REGIONS)
     guides = ''.join(f'<a href="guide/{g["grp"]}/{g["slug"]}/">{e(g["kw"])}</a>' for g in GUIDES[:6])
     hb = hb.replace('<section id="process" style="padding-top:0">', f'<section style="padding-top:0"><div class="wrap"><div class="rv"><span class="eyebrow">Guide</span><h2 class="title" style="font-size:clamp(26px,3vw,38px)">지역·매장 형태별 창업 가이드</h2></div><div class="reg-list rv">{regs}{guides}</div></div></section>\n<section id="process" style="padding-top:0">')
-    hb = hb.replace('<section class="dark auto" id="auto">', why_section(0)+'\n<section class="dark auto" id="auto">',1)
+    hb = hb.replace('<section class="dark auto" id="auto">', merit_section(0)+why_section(0)+'\n<section class="dark auto" id="auto">',1)
     org = jsonld({"@context":"https://schema.org","@type":"Organization","name":"호호호떡 HOHO HOTTEOK","url":BASE_URL+'/',"logo":BASE_URL+'/img/logo-mark.png',"parentOrganization":{"@type":"Organization","name":"주식회사 고래등"}})
     write('', '호호호떡 HOHO HOTTEOK · 자동화 호떡 창업', '호호 불어야 제맛. 자동 반죽 성형기로 만드는 호떡 전문점 호호호떡. 부산 해운대·용인 한국민속촌 1호점 오픈 예정, 창업 파트너 모집.', hb+org, 0, home=True)
 
@@ -369,7 +370,7 @@ def build():
     # ---------- STARTUP ----------
     ssub=[('창업안내','startup/'),('창업조건','startup/conditions/'),('창업비용','startup/cost/'),('배분 계산기','startup/calculator/'),('매장 타입','startup/store-types/'),('창업 절차','startup/process/'),('FAQ','startup/faq/')]
     cost_sec = re.search(r'<section class="dark cost" id="cost">.*?</section>', hb, flags=re.S).group(0)
-    body = page_hero(1,[('창업안내','')],'호떡 창업,<br><em>본사와 함께</em> 시작하세요','장소와 운영은 사장님이, 기계와 재료는 본사가. 월세·인건비를 뺀 뒤 7:3으로 나눕니다.','store-a2.jpg')+subnav(1,ssub,'startup/')+why_section(1)+cost_sec
+    body = page_hero(1,[('창업안내','')],'기계 값 0원, 가맹비 0원.<br>못 벌면 본사도 0원.','기계와 재료는 본사가 대고, 월세·인건비를 뺀 금액에서만 7:3으로 나눕니다. 사장님은 자리와 운영만 준비하면 됩니다.','store-a2.jpg')+subnav(1,ssub,'startup/')+merit_section(1)+why_section(1)+cost_sec
     body += '<section><div class="wrap"><div class="rv"><span class="eyebrow">Advantages</span><h2 class="title">호호호떡으로 시작하면</h2></div><div class="adv">'+''.join(f'<div class="rv"><b>{e(a)}</b><span>{e(b)}</span></div>' for a,b in ADVANTAGES)+'</div><p class="note">매출과 이익은 자리와 운영에 따라 다르며, 본사는 특정 매출이나 수익을 약속하지 않습니다.</p></div></section>'
     body += f'<section style="padding-top:0"><div class="wrap calc-grid"><div class="rv"><span class="eyebrow">Revenue Split</span><h2 class="title">배분 계산기</h2><p class="lead">월 매출과 월세를 넣으면 배분액이 바로 계산됩니다.</p><p class="note">※ 순이익이 아닌 배분 계산 예시입니다.</p><a class="btn btn-honey" href="calculator/" style="margin-top:20px">상세 계산기 →</a></div>{calc_card()}</div></section>'+cta(1)
     write('startup/','호떡 창업 안내 · 호호호떡','호호호떡 창업 안내: 기계·재료 본사 공급, 월세·인건비 공제 후 7:3 배분, 장비 보증금 500만원. 창업 조건·비용·절차.',body,1,'startup/')
