@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 import os, re, json, shutil, html, sys
 sys.path.insert(0, os.path.dirname(__file__))
+from green import GREEN_CSS, merit3
+GREEN = os.environ.get('GREEN')=='1'
 from merit import merit_section as _ms, MERIT_CSS
 V2 = os.environ.get('V2')=='1'
 def merit_section(d): return _ms(d) if V2 else ''
@@ -200,7 +202,7 @@ def footer(depth):
   <div class="wrap">
     <div class="f-row">
       <div class="brand"><span class="mk"><img src="{r}img/logo-mark.png" alt=""></span><span>호호호떡<small>HOHO HOTTEOK</small></span></div>
-      <div style="display:flex;gap:18px;flex-wrap:wrap"><a href="{r}startup/">창업안내</a><a href="{r}startup/faq/">FAQ</a><a href="{r}contact/">창업 상담</a><a href="{r}privacy/">개인정보처리방침</a></div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap"><a href="{r}startup/">창업안내</a><a href="{r}startup/faq/">FAQ</a><a href="{r}contact/">창업 상담</a><a href="{r}privacy/">개인정보처리방침</a><a href="{r}partner/">파트너 제안서</a></div>
     </div>
     <p style="margin-top:22px;font-size:13px;line-height:1.8">지역별 창업 가이드: {regs}<br>운영 주식회사 고래등 · 부산광역시 · 호호호떡은 허그호떡을 운영하는 같은 회사의 별도 브랜드입니다.<br>© 2026 HOHO HOTTEOK</p>
   </div>
@@ -273,7 +275,7 @@ def build():
         p=os.path.join(OUT,d)
         if os.path.exists(p): shutil.rmtree(p)
     os.makedirs(os.path.join(OUT,'assets'), exist_ok=True)
-    open(os.path.join(OUT,'assets','site.css'),'w',encoding='utf-8').write(BASE_CSS+EXTRA_CSS+MERIT_CSS)
+    open(os.path.join(OUT,'assets','site.css'),'w',encoding='utf-8').write(BASE_CSS+EXTRA_CSS+MERIT_CSS+(GREEN_CSS if GREEN else ''))
     shutil.copy(os.path.join(SRC,'main.js'), os.path.join(OUT,'assets','main.js'))
     shutil.copy(os.path.join(SRC,'admin.js'), os.path.join(OUT,'assets','admin.js'))
     os.makedirs(os.path.join(OUT,'data'), exist_ok=True)
@@ -299,7 +301,7 @@ def build():
     regs = ''.join(f'<a href="guide/region/{x["slug"]}/">{x["name"]} 호떡 창업</a>' for x in REGIONS)
     guides = ''.join(f'<a href="guide/{g["grp"]}/{g["slug"]}/">{e(g["kw"])}</a>' for g in GUIDES[:6])
     hb = hb.replace('<section id="process" style="padding-top:0">', f'<section style="padding-top:0"><div class="wrap"><div class="rv"><span class="eyebrow">Guide</span><h2 class="title" style="font-size:clamp(26px,3vw,38px)">지역·매장 형태별 창업 가이드</h2></div><div class="reg-list rv">{regs}{guides}</div></div></section>\n<section id="process" style="padding-top:0">')
-    hb = hb.replace('<section class="dark auto" id="auto">', merit_section(0)+why_section(0)+'\n<section class="dark auto" id="auto">',1)
+    hb = hb.replace('<section class="dark auto" id="auto">', (merit3(0) if GREEN else merit_section(0)+why_section(0))+'\n<section class="dark auto" id="auto">',1)
     org = jsonld({"@context":"https://schema.org","@type":"Organization","name":"호호호떡 HOHO HOTTEOK","url":BASE_URL+'/',"logo":BASE_URL+'/img/logo-mark.png',"parentOrganization":{"@type":"Organization","name":"주식회사 고래등"}})
     write('', '호호호떡 HOHO HOTTEOK · 자동화 호떡 창업', '호호 불어야 제맛. 자동 반죽 성형기로 만드는 호떡 전문점 호호호떡. 부산 해운대·용인 한국민속촌 1호점 오픈 예정, 창업 파트너 모집.', hb+org, 0, home=True)
 
@@ -373,6 +375,9 @@ def build():
         body += f'<section><div class="wrap two"><div class="ph rv" style="border-radius:24px;aspect-ratio:4/3"><img src="../../img/{img}" alt="{nm} 콘셉트"></div><div class="rv"><div class="scroll"><table class="tbl"><tr><th>운영 상태</th><td>오픈 준비 중</td></tr><tr><th>매장 타입</th><td>{typ}</td></tr><tr><th>메뉴·가격</th><td>{menu}</td></tr><tr><th>주소·영업시간</th><td>확정되면 공개합니다</td></tr><tr><th>오픈일</th><td>확정되면 공개합니다</td></tr></table></div><p class="note">※ 이미지는 매장 콘셉트 시안이며 실제 매장 사진이 아닙니다. 가상의 주소·영업시간·리뷰는 표시하지 않습니다.</p></div></div></section>'+cta(2)
         write(f'stores/{slug}/',f'{nm} (오픈 준비) · 호호호떡',f'호호호떡 {nm} 오픈 준비 안내. {typ} 매장.',body,2,'stores/')
 
+    from partner import page as _pp
+    os.makedirs(os.path.join(OUT,'partner'),exist_ok=True)
+    open(os.path.join(OUT,'partner','index.html'),'w',encoding='utf-8').write(_pp(1))
     # ---------- STARTUP ----------
     ssub=[('창업안내','startup/'),('창업조건','startup/conditions/'),('창업비용','startup/cost/'),('배분 계산기','startup/calculator/'),('매장 타입','startup/store-types/'),('창업 절차','startup/process/'),('FAQ','startup/faq/')]
     cost_sec = re.search(r'<section class="dark cost" id="cost">.*?</section>', hb, flags=re.S).group(0)

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관리자 · 호호호떡</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../img/logo-mark.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--honey:#FFBE32;--brown:#633B24;--brown-d:#2B190E;--cream:#FFF5E3;--line:#EADCC4;--mute:#76655A;--ink:#1F150E;--ok:#2f8f5b;--warn:#c9821b;--bad:#c44536}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:Pretendard,system-ui,sans-serif;background:#f7f2ea;color:var(--ink);font-size:14.5px;line-height:1.5}
+button,input,select,textarea{font:inherit}
+.demo{background:#b23c17;color:#fff;text-align:center;font-size:13px;font-weight:700;padding:7px 10px}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 34px)}
+aside{background:var(--brown-d);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+aside .lg{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;margin:0 6px 22px}
+aside .lg img{width:36px;height:36px;border-radius:50%;background:#fff}
+aside button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:rgba(255,255,255,.75);padding:11px 12px;border-radius:12px;cursor:pointer;font-weight:700}
+aside button.on,aside button:hover{background:rgba(255,190,50,.16);color:var(--honey)}
+aside .sp{flex:1}
+aside a{color:rgba(255,255,255,.6);font-size:13px;padding:8px 12px}
+main{padding:26px clamp(16px,3vw,36px);overflow-x:hidden}
+h1{font-size:24px;letter-spacing:-.02em;margin-bottom:4px}
+.sub{color:var(--mute);margin-bottom:22px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kpi span{color:var(--mute);font-size:13px}
+.kpi b{display:block;font-size:28px;letter-spacing:-.02em}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.card h3{font-size:15.5px;margin-bottom:12px}
+.bars div{display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;margin:7px 0;font-size:13.5px}
+.bars i{display:block;height:10px;border-radius:6px;background:var(--honey)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tools input,.tools select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:42px}
+.tools input{flex:1;min-width:180px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
+.btn.pri{background:var(--brown-d);color:#fff;border-color:var(--brown-d)}
+.btn.hon{background:var(--honey);border-color:var(--honey)}
+.btn.sm{min-height:34px;padding:0 12px;font-size:13px}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12.5px;color:var(--mute);font-weight:800;background:#fcf8f1;white-space:nowrap;cursor:pointer}
+tr.r:hover{background:#fffaf0;cursor:pointer}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.st{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;background:#eee}
+.st.신규{background:#fff1cc;color:#8a5a00}.st.연락시도{background:#ffe6d5;color:#a24a12}.st.연락완료{background:#dff1ff;color:#165a8a}.st.현장방문{background:#e9e2ff;color:#4d36a3}.st.계약협의{background:#ffe0ec;color:#9b2457}.st.계약완료{background:#d8f3e3;color:#1d7046}.st.보류{background:#eee;color:#555}.st.종료{background:#e8e8e8;color:#888}
+.pager{display:flex;gap:6px;justify-content:flex-end;margin-top:12px}
+.drawer{position:fixed;top:0;right:0;width:min(520px,100%);height:100vh;background:#fff;box-shadow:-20px 0 50px rgba(0,0,0,.18);transform:translateX(105%);transition:transform .25s;z-index:20;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.drawer .bd{padding:18px 20px;overflow-y:auto;flex:1}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin-bottom:16px}
+.kv dt{color:var(--mute)}
+.fld{display:grid;gap:6px;margin-bottom:12px}
+.fld label{font-size:13px;font-weight:800}
+.fld input,.fld select,.fld textarea{padding:10px 12px;border:1px solid var(--line);border-radius:10px;width:100%}
+.memo{border-left:3px solid var(--honey);padding:6px 12px;margin:8px 0;background:#fffaf0;border-radius:0 10px 10px 0}
+.memo small{color:var(--mute)}
+.empty{text-align:center;color:var(--mute);padding:40px}
+.login{max-width:380px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;text-align:center}
+.login img{width:64px;height:64px;border-radius:50%;margin-bottom:10px}
+.login input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:14px 0;text-align:center;font-size:18px;letter-spacing:.3em}
+.mnav{display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--brown-d);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;opacity:0;transition:.3s;z-index:30}
+.toast.on{opacity:1}
+@media (max-width:900px){.app{grid-template-columns:1fr}aside{display:none}.mnav{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:var(--brown-d)}.mnav button{flex:none;background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:700}.mnav button.on{background:var(--honey);color:var(--brown-d)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hide-m{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">DEMO MODE · 실제 고객정보가 아닌 테스트 데이터입니다. 데이터는 이 브라우저에만 저장됩니다.</div>
+<div id="root"></div>
+<div class="toast" id="toast"></div>
+<script src="../assets/admin.js"></script>
+</body>
+</html>
