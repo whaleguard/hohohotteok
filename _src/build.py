@@ -286,7 +286,7 @@ def build():
     hb = re.sub(r'<header id="hd">.*?</header>', '', hb, flags=re.S)
     hb = re.sub(r'<footer>.*?</footer>', '', hb, flags=re.S)
     hb = re.sub(r'<a href="#contact" class="btn btn-honey float-cta">.*?</a>', '', hb, flags=re.S)
-    slides=[('v','video/hero.mp4','img/hero.jpg'),('i','img/kitchen.jpg',''),('v','video/customers.mp4','img/brand.jpg'),('i','img/store-c.jpg',''),('v','video/machine.mp4','img/machine-conveyor.jpg'),('i','img/m-ice-vanilla.jpg',''),('i','img/store-a.jpg','')]
+    slides=[('v','video/hero.mp4','img/hero.jpg'),('i','img/kitchen.jpg',''),('i','img/brand.jpg',''),('i','img/machine-conveyor.jpg',''),('i','img/machine.jpg','')]
     sl=''.join((f'<div class="sl{" on" if i==0 else ""}"><video {"autoplay " if i==0 else ""}muted playsinline preload="{"auto" if i==0 else "none"}" poster="{p}" data-hs="{u}"></video></div>' if t=='v' else f'<div class="sl"><img src="{u}" alt="" loading="lazy"></div>') for i,(t,u,p) in enumerate(slides))
     hb = hb.replace('<div class="hero-bg"><img src="img/hero.jpg" alt="철판 위에서 노릇하게 구워지는 호떡"></div>','<div class="hero-bg" id="hs">'+sl+'</div><div class="hero-dots" id="hd2"></div>')
     hb = hb.replace('<video id="mv" muted loop playsinline preload="none" poster="img/machine.jpg"></video>','<video muted loop playsinline preload="none" poster="img/machine.jpg" data-src="video/machine.mp4" style="display:none"></video>')
